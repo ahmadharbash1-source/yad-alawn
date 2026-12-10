@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يد العون | Helping Hand</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#f1f5fa;--ink:#0a2540;--mut:#42597a;--card:#fff;--line:#c3d1e6;--blue:#0b57d0;--onb:#fff;--green:#0e7a4b;--red:#c62828;--sun:#f5b700;--sunink:#3a2a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081426;--ink:#eef3fb;--mut:#a9bdd9;--card:#112543;--line:#34527e;--blue:#8ab8ff;--onb:#04122a;--green:#5fd08e;--red:#ff8a80}}
+:root[data-theme="dark"]{--bg:#081426;--ink:#eef3fb;--mut:#a9bdd9;--card:#112543;--line:#34527e;--blue:#8ab8ff;--onb:#04122a;--green:#5fd08e;--red:#ff8a80}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.3rem/1.7 Cairo,Tajawal,"Segoe UI",Tahoma,sans-serif}
+main{max-width:80rem;margin:0 auto;padding:1rem clamp(1rem,4vw,3rem) 3rem}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.logo{font-weight:900;font-size:2.1rem;color:var(--blue);display:flex;align-items:center;gap:.5rem}
+.logo b{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--sun);color:var(--sunink);font-size:1.6rem}
+.lang{border:3px solid var(--line);background:var(--card);border-radius:3rem;min-height:3.2rem;min-width:4.2rem;padding:.2rem 1rem;font-weight:900;cursor:pointer}
+.tabs{display:flex;background:var(--card);border:2px solid var(--line);border-radius:3rem;padding:.25rem;margin-bottom:1.4rem}
+.tabs button{flex:1;border:0;background:none;cursor:pointer;color:var(--mut);padding:.6rem .4rem;border-radius:3rem;font-weight:700;min-height:3.2rem}
+.tabs button[aria-current=page]{background:var(--blue);color:var(--onb)}
+h2{font-weight:900;font-size:1.6rem;line-height:1.4;margin:1.8rem 0 .7rem}
+.sos{width:100%;min-height:7rem;border:0;border-radius:1.4rem;background:var(--red);color:#fff;font-weight:900;font-size:2.2rem;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.sosbox{background:var(--card);border:3px solid var(--red);border-radius:1.2rem;padding:1rem;margin-top:.8rem}
+.row{display:flex;gap:.8rem}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:1.2rem;min-height:6.5rem;padding:.6rem;font-weight:700;cursor:pointer;text-align:center;line-height:1.4}
+.opt i{display:block;font-style:normal;font-size:2.2rem}
+.opt[aria-pressed=true]{background:var(--blue);color:var(--onb);border-color:var(--blue)}
+.when .opt{min-height:4.2rem}
+input{width:100%;background:var(--card);border:3px solid var(--line);border-radius:1rem;padding:.8rem;min-height:3.8rem}
+#phone{direction:ltr;text-align:start}
+.btn{border:0;border-radius:1rem;min-height:4rem;padding:.6rem 1.2rem;font-weight:900;cursor:pointer;background:var(--green);color:var(--bg)}
+.btn.alt{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.send{width:100%;margin-top:1.3rem;min-height:5rem;font-size:1.6rem}
+.msg{margin:.8rem 0 0;font-weight:700;color:var(--green)}.msg.err{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.stats div{background:var(--sun);color:var(--sunink);border-radius:1rem;text-align:center;padding:.6rem .2rem;font-weight:700;font-size:1rem;line-height:1.3}
+.stats strong{display:block;font-size:2.2rem;font-weight:900;line-height:1.2}
+.item{background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:1rem;margin-bottom:.8rem}
+.item .meta{color:var(--mut);font-size:1.05rem}
+.item .btn{margin-top:.6rem;width:100%}
+.faces{display:flex;gap:.6rem;margin-top:.5rem}.faces button{font-size:2rem;background:var(--bg);border:2px solid var(--line);border-radius:1rem;min-height:3.6rem;flex:1;cursor:pointer}
+.note{color:var(--mut);font-size:1rem}
+.hero{background:#0a2540;color:#fff;border-radius:1.4rem;padding:1.6rem 1.3rem;margin:.5rem 0 1rem}
+.hero h1{font-weight:900;font-size:clamp(1.9rem,7vw,3rem);line-height:1.35;margin:0 0 .6rem}
+.hero p{margin:0 0 1.2rem;color:#c9d8ee}
+.cta{border:0;background:var(--sun);color:var(--sunink);font-weight:900;font-size:1.3rem;border-radius:3rem;padding:.8rem 2rem;min-height:3.4rem;cursor:pointer}
+.intro p{margin:0 0 .6rem}
+.stp,.ft{list-style:none;padding:0;margin:0}
+.stp{counter-reset:s;display:grid;gap:.7rem}
+.stp li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:.8rem 1rem;display:flex;gap:.9rem;align-items:center;font-size:1.1rem}
+.stp li::before{content:counter(s);flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--blue);color:var(--onb);font-weight:900}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.ft li{background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:.8rem;font-size:1.05rem}
+.ft i{display:block;font-style:normal;font-size:1.8rem}
+#app{scroll-margin-top:1rem}
+.mat{margin-top:.4rem}.mat figure{margin:0 0 1.4rem}.mat figcaption{font-weight:700;margin-top:.5rem;color:var(--mut)}
+.sc{position:relative;width:100%;overflow:hidden;border-radius:1rem;border:2px solid var(--line);background:#fff}
+.sc>.in{position:absolute;top:0;right:0;transform-origin:top right}
+.hero .who{color:#f5b700;font-weight:900;font-size:1.4rem;margin-bottom:1.2rem}
+@media (min-width:60rem){.hero{padding:3rem;margin:1rem 0 2rem}.hero h1{font-size:4rem}.stp{grid-template-columns:repeat(3,1fr)}.ft{grid-template-columns:repeat(4,1fr)}.intro p{max-width:56rem;font-size:1.3rem}#app{max-width:48rem;margin:0 auto}.mat{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}}
+.rate{background:var(--card);border:2px solid var(--line);border-radius:1.4rem;padding:1.2rem;text-align:center;max-width:40rem;margin:0 auto 1rem}
+.rate label{display:block;text-align:start;font-weight:700;margin:.6rem 0 .3rem}
+.stars{display:flex;gap:.3rem;justify-content:center;margin:.6rem 0}
+.stars button{background:none;border:0;font-size:3.2rem;line-height:1;cursor:pointer;color:var(--blue);min-width:3.4rem;min-height:3.4rem}
+.item .meta a{color:var(--blue);font-weight:700}
+.sosdot{position:relative;width:28px;height:28px}
+.sosdot b{position:absolute;inset:6px;border-radius:50%;background:#e53935;border:3px solid #fff;box-shadow:0 0 0 2px #e53935}
+.sosdot i{position:absolute;inset:0;border-radius:50%;background:rgba(229,57,53,.55);animation:sospulse 1.4s ease-out infinite}
+@keyframes sospulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sosdot i{animation:none;opacity:.5}}
+.item.sos{border:3px solid var(--red)}
+.contact{background:var(--sun);color:var(--sunink);border-radius:1.4rem;padding:1.2rem;max-width:40rem;margin:1rem auto;text-align:center}
+.contact h2{margin:0 0 .8rem}
+.contact .cin{background:#fff;color:#0a2540;border-radius:1rem;padding:1rem}
+.contact .cin strong{display:block;font-size:1.5rem;color:#0b57d0}
+.contact .cin a{display:block;color:#0a2540;font-weight:900;text-decoration:none;direction:ltr;font-size:1.2rem;word-break:break-all}
+.contact img{width:11rem;height:11rem;image-rendering:pixelated;margin-top:.6rem}
+.contact p{margin:.4rem 0 0;font-size:1rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="logo"><b>✋</b><span data-t="logo"></span></div><button class="lang" id="lang" type="button" aria-label="Language / اللغة">EN</button></div>
+<section id="adm" hidden><h2>📊 لوحة التقييمات</h2><div id="admlock" hidden><input id="admpin" type="password" inputmode="numeric" aria-label="PIN" placeholder="PIN"><button class="btn send" id="admgo" type="button">دخول / Enter</button></div><div id="admbody"><div id="admsum"></div><div id="admlist"></div></div></section>
+<div class="hero"><h1 data-t="i_h1"></h1><p data-t="i_sub"></p><p class="who" data-t="i_by"></p><button class="cta" id="cta" type="button" data-t="i_cta"></button></div>
+<div class="intro">
+<h2 data-t="i_hp"></h2><p data-t="i_p1"></p>
+<h2 data-t="i_hs"></h2><p data-t="i_p2"></p>
+<h2 data-t="i_hh"></h2><ol class="stp"><li data-t="i_st1"></li><li data-t="i_st2"></li><li data-t="i_st3"></li><li data-t="i_st4"></li></ol>
+<h2 data-t="i_hf"></h2><ul class="ft"><li><i>🔎</i><span data-t="i_f1"></span></li><li><i>🚨</i><span data-t="i_f2"></span></li><li><i>📊</i><span data-t="i_f3"></span></li><li><i>🌐</i><span data-t="i_f4"></span></li></ul>
+<h2 data-t="i_hi"></h2><p data-t="i_p3"></p>
+</div>
+<h2 id="tryh" data-t="i_try"></h2>
+<div id="app">
+<nav class="tabs"><button id="t1" type="button" data-t="tab1"></button><button id="t2" type="button" data-t="tab2"></button></nav>
+
+<section id="elder">
+<button class="sos" id="sos" data-t="sos"></button>
+<div class="sosbox" id="sosbox" hidden>
+<p style="margin:0 0 .8rem;font-weight:700" data-t="sosq"></p>
+<label for="sosphone" style="display:block;font-weight:700;margin-bottom:.3rem" data-t="sosph"></label><input id="sosphone" type="tel" inputmode="tel" placeholder="05XXXXXXXX" style="direction:ltr;text-align:start;margin-bottom:.8rem">
+<div class="row"><button class="btn" id="sosyes" style="background:var(--red);color:#fff" data-t="yes"></button><button class="btn alt" id="sosno" data-t="no"></button></div>
+</div>
+<p class="msg" id="sosmsg" role="status"></p>
+<a class="btn" id="call997" href="tel:997" data-t="call997" hidden style="display:grid;place-items:center;text-decoration:none;margin-top:.6rem;background:var(--red);color:#fff"></a>
+<div id="sosmap" hidden><p class="msg err" data-t="sosmapcap"></p><div id="sosmapc" style="height:18rem;border-radius:1rem;border:3px solid var(--red)"></div></div>
+<h2 data-t="hneed"></h2>
+<div class="grid" id="needs" role="group">
+<button class="opt" aria-pressed="false" data-k="0"><i>🚶</i><span data-t="n0"></span></button>
+<button class="opt" aria-pressed="false" data-k="1"><i>💊</i><span data-t="n1"></span></button>
+<button class="opt" aria-pressed="false" data-k="2"><i>🛒</i><span data-t="n2"></span></button>
+<button class="opt" aria-pressed="false" data-k="3"><i>📞</i><span data-t="n3"></span></button>
+</div>
+<div id="detbox" hidden><h2 id="dethead"></h2><input id="detail" aria-labelledby="dethead"></div>
+<h2 data-t="hwhen"></h2>
+<div class="row when" id="when" role="group"><button class="opt" aria-pressed="false" data-k="0" data-t="w0"></button><button class="opt" aria-pressed="false" data-k="1" data-t="w1"></button></div>
+<h2 data-t="hname"></h2>
+<input id="name" data-al="hname" autocomplete="name">
+<h2 data-t="hloc"></h2>
+<input id="loc" data-al="hloc" autocomplete="street-address">
+<button type="button" class="btn alt" id="gps" data-t="hgps" style="width:100%;margin-top:.6rem"></button>
+<p class="msg err" id="locmsg" role="status"></p>
+<div id="mapbox" hidden><iframe id="mapf" title="map" loading="lazy" style="width:100%;height:16rem;border:2px solid var(--line);border-radius:1rem"></iframe><a id="mapa" data-t="maplink" target="_blank" rel="noopener" class="note"></a></div>
+
+<h2 data-t="hphone"></h2>
+<input id="phone" type="tel" inputmode="tel" data-al="hphone" autocomplete="tel" placeholder="05XXXXXXXX">
+<button class="btn send" id="send" data-t="send"></button>
+<p class="msg" id="msg" role="status"></p>
+<h2 data-t="hmine"></h2>
+<div id="mine"></div>
+<p class="note" data-t="note"></p>
+</section>
+
+<section id="volunteer" hidden>
+<div class="stats"><div><strong id="s1">0</strong><span data-t="s1"></span></div><div><strong id="s2">0</strong><span data-t="s2"></span></div><div><strong id="s3">0</strong><span data-t="s3"></span></div></div>
+<h2 data-t="hvname"></h2>
+<input id="vname" data-al="hvname" autocomplete="name">
+<h2 data-t="hopen"></h2>
+<div id="open"></div>
+</section>
+</div>
+<h2 data-t="i_mat"></h2><div class="mat" id="mat"></div>
+<section class="rate"><h2 data-t="i_rate"></h2><p data-t="i_rsub"></p><div class="stars" id="stars" role="group"></div><label for="rc" data-t="i_rcl"></label><input id="rc"><button class="btn send" id="rsend" type="button" data-t="i_rsend"></button><p class="msg" id="rmsg" role="status"></p></section>
+<section class="contact"><h2 data-t="ctitle"></h2><div class="cin"><strong data-t="cname"></strong><a href="tel:+966595590610">0595590610</a><a href="mailto:omranyuo376@gmail.com">omranyuo376@gmail.com</a><img alt="QR" data-al="cqr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArUAAAK1AQAAAAD+2yvsAAALP0lEQVR42u1dTW7jyBX+nmmAWlmaVTYKSGAuoayorHKO3MC5wJCafSa+QZBjZEetxpcIQqEFZCs5CEACor4sXlWxJFlueRq9ULG4sujS13B1vfe+91tCfI+ne8D3eSJuxI24ETfiRtyIG3EjbsSNuBE34kbciBtxI24QuL3YZwYAWC37B4CSA5sZsJ/om2GZTLAyPwHA3r1fhra/NH9RDuDFvNm+tzCP52yMuK/j2IeCJEkAWIlwlXKVC9ci2E+ATqou5SoHIOQOKPfCGkByxGYGAPr1Q8jnofvK79+ivAWOm1S3fHcBYB7cPmxExHxKnZhDiGkrFVDW+rFREypTyp8OKP6VmDdYDeQhwHP2BCAdubxtv8GShrAPZQugl2X/gGynNrEGigOKBsh6ASBsge4RAKXoZTT6dxHtUMS9nTWFuQ+rCYCEtRpIbiZYGS87p8gMkpEyQVmbNcLwz8PbDbw6yluIuHPDmi6f9CaO8XzX++D8Zet3T+nc8Ea9bBIlWRUkG+XVZo3RIRnJ3RlOG8/ZeOMPQe3Degg+T2uUqxzrH49IesF+QnUkf1YPtLVragDJDuDEuKsijyGdh+eFU4Dzt8Gl6svloDafF55D2uEiah2SXMyjfvgg/vAU5D48WgvoWVJ0AHpBJgQo09at2VCyHdzaXoCEm8RZ22iHIm5QcvEBZ27+DgB9lZ4wipc/ug+5BLAPHh8+Ijtazux86qlNcvlf2Q0/J0foMpT0njbyyXDjD2OI23v5WWlJHsrBl0yOgLApjaQoc0h2wFPBCkDaAAlbSO15oAHIRYrTjJ5GJPIXqwr2NYD5EyA1AGAxh+5GMQ65iPZ4cKM+q0vv1242av6mZJUekB6A7IjMGM1UdUhyNNEnAChJjUdZ08kqDP0wSEFSLT7tgT5Hnjo63I8y4C+B8IeMbMzHVmNumWHarWoDLQ7JrAZQ7p34awCEGq++lU+m0W4GrR8WACB14726KB5bhOhfeHWkZavaIKPvdBdknZGNy257/MF+MeazIm5QuAlrUESEO1AmQJeSa/ePmuxV0VCKXtTppiyxKkmufyD2QrZw1SPh7O9pTeDz4l0K3VdXfdJ4zsaL+xSO3aSr+Jq6qo9aWTQAlX1dQPemrD2aTZQtyhZjtZvbK1olytt942p3ni/ptl/vYz/LRmY6w7Slvmv9cFDZP8Kr+LLaYOonqlydWKpRuGbQIcHns3DDeYjyFpi/CQDUPG/ZWgeTVF/SWtKMtVZTK7U+CDWsbbPDgdjN/Ou7tjyJP5x8DMhuvkV5c093w5vhf38bln5wtdOGIasHLS5CNcS0ecQ50z46S5qO1m6ePouR2KHtCPTD/NJkcAmg+ThQw6WnXV/vXT+YOrGd5Q/lkAHnTiPYtWqM5kJp6CQEkqwQiN/9FJgcR9zfbjcPTwW1w6hKWQE/DYfc1kbWiZrXknM1nUKVJlsZUtuVdywX2//W/i+SVW2DCem5Ln3BlyoFXi+jFi73F8/ZWHCfguRRJ3UgdJGlyvJq64knXg22URooXC2Z0SoBx6MsR+qrzzHMEOtAxqUfttdCLs/n3/G5dyjxyfN8FnfQWDRc1ShdpM5Wjp1Hpxl2HUjsWxyv371aAkj+Oulnw+8Gj/tn41DPbeXYoyqQ1SRH5+/Pf1b1vfMHwxagTKCGsgX9daXZq9rF5TSS7yrPrbdeJzEud9988jJun34D2t3Ho3g0SVs/rHQQL5/lejRkiFABxRDlNtb2zu2m1PN3rUOcFzQ8Y+hbfHQsOrm6ZlT9WcOMTZe2HrSBe4SNaA+XeaFdG3psxlwHsh2RfvgtnngI+/CCz07tvlQR9zvH22gDtthPWXUiUhwBypnG0AmlYuNyg5KpINU6oLlJaWByHHG/BXczM02IyRGbB0AoM+hE617XqqSsJipNnUixA/b6Eb0sw9iHHDYgqcksax2SChdVYb4F6QI/Z2Obe2Droj/rZW+veOv3Ok9MTaTYWWHlcilFkyP7t3A/M2uIjWqIvRDdBF3KdS5Hq1LSFusoF9EOBeV3n9PjBaTugYbI/zxog2tP3tw7rx7yWYMHXbbDcLDdQJuBoSPjZM3Rx4t9zUHjjiXffZLnzUxVWAsUXJGszVReFCbzS69vEUhsTDtjq73PAeVxDCPqyyW4tB9tXu8KSoP0rPc55rPGsA/bqzGK7sy23vU8kAY6eNPkqg6aq9rBzhMrGtuNxcrcJJXYyhBA3wRoN7fBy3HUD9d4tdQ4KQAb/iLLq9/3vOZAw5D4g2u8coXl9ZDhAvzoNEz/JlyPp9UYcV5QxA2KVx8APBXc101JlC3ZZvz1y870EcyBA4CShlpXwF9q/XrGmsfCFWbfrVxcTjkwyiEh6apGq5MpB6YeBoBfa2o5RmD+xbvWIfrd157A5j8kZKPzxDZCmQBFJ8s+MUxbTBfz+ke6+1gnGo9qhOsZRITch3Y/js+r327434/zxELGveZTe89LyPwhozcdqDK9V15HRmHM69Sf7F0cbOWY0zNj4NVbjOke0nHjbsol9n/Qn7U7b/sGcNnP1A1f/75Se2ETXl45RPMckH+hHw1nLtxAA8CN5B1id7b/wugH26ORRr97lLhdcPtwIhfZDupvasORmf5RafTpVFJMMMrMt+cOg5cayDwQe0uOqxR6/pznNU5/cyz7cEvH1ltI+mHoUgT0XjlTTT0MTnG02TOmOimFOze5N1C7+XRT1CVEueg+OPPh9zVf1JG6wRf5B+eBy7kuMJ743c9FIf3UlZl74BLZthimNp641605JLnsFLLIq8eFe9uNOfcsF4XpS9KJmt4VciQP2pZ4dI2KqRkhgkJrxsKZF2RmO6RG451qTv+mOV9zQup3iVaUt/vEff++5tPbmUe1v+uckgMyA8r9IzqRci0iPwyOdi+SC9cz7bboRJba7bgRASDci4jIcizn7NTzivPtw8R1wedLJ9pw5tctsAXyU/5w7nEEcf9FA3gTdz1e7SYQutsuLNNWmm0nECLOC4q4IfFqE6CGy9FA52i9u4YVyHoIawPcpca8yt3LxS2xJrPmGReXb3ZGnXIZz1kYuLfE3IKPyyWs+8TEorVOzB9cL1UnskxY9w/ISMlo5x6gT8gdZAZguNMZ8Z7BKG+h4vpzMF4wTHHX+ZzPOCfkQfAHF3Mzb22NaHMSnbYMYche+fTb1GBHXh067sjmLgob4Mvf9LR3uRGbCTgBOqnwZUUgzX7B5odfsZ8Aiy8kpO4fkP1SHAD8ZGcK3bV+OJnIba/8gL3jQ4vE3E2UFdzcg8Y45qkO/4/6Id5La5+779/sXfx+uiO6iU3gZoRM2wnS/z2ifyz+AYAPAARpi26Cogay3Qz737UA8JocAj4PtnLsmhSMYZ5YxP06f1icnZkg9qFwRlOMCKxzABQ3SzAxCW6zOVJ5QwinLQCsymD97s/1LYZrN0ddR/p69eXJLZOAjdTld88fvD4UEQ2vUZbA+hEFe8nFTVLqRCTH2obgWqzkEesfe8n1uxUQzDzSt6v8IdrNr9/gHGgfq1Qp7fEGRWSClQjr5GhvgdlPbN8i+sSrDKkG2xqy3XzvjoxT2Yn+ZsQNw+9+B1eT3Z0sAWxmtjJEyuGOjCkpZo53QylI7IXVqM9DrBMLFXfueRN99bo9tQXv3kOaVNia6+dSPAdiLxLXeIXuEV2ufrcQ0xYreSzrMyolFVCuciEoZIspyX8+hnrOYt/ib4k/hHBfs3nsuI+DvTMOMAM2zcyQI0zat2z1XjmT2dkhxPsWFx9+HKawDnbzJdqhwHG/5lUtAtIPwu8C28VzFnEjbsSNuBE34kbciBtxI27EjbgRN+JG3Ih7+vwf9EXXyI4AHhcAAAAASUVORK5CYII="><p data-t="cscan"></p></div></section>
+<p class="note" data-t="i_foot"></p>
+<p class="note"><a href="#admin" data-t="admlink" style="color:var(--blue);font-weight:700"></a></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>var LF=window.L&&window.L.noConflict?window.L.noConflict():null;</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ===== ضع بيانات مشروع Firebase هنا (من Project settings > Your apps) ===== */
+var FIREBASE_CONFIG={apiKey:'AIzaSyBu_HH0eE__gfPpDD6ofJL_XPP1j0_i6Qo',authDomain:'yad-alawn-91c6f.firebaseapp.com',projectId:'yad-alawn-91c6f',storageBucket:'yad-alawn-91c6f.firebasestorage.app',messagingSenderId:'792598024511',appId:'1:792598024511:web:b759787bf8169c342b438a'};
+/* ======================================================================== */
+var DB=null;
+try{if(window.firebase&&FIREBASE_CONFIG.projectId){firebase.initializeApp(FIREBASE_CONFIG);DB=firebase.firestore()}}catch(e){DB=null}
+var D={ar:{logo:'يد العون',i_h1:'بلمسة واحدة، يصل كبير السن إلى شاب يساعده.',i_sub:'موقع بسيط يربط كبار السن بمتطوعين من الشباب لتلبية احتياجاتهم اليومية.',i_cta:'جرّب الموقع الآن',i_hp:'المشكلة',i_p1:'كثير من كبار السن يحتاجون مساعدة بسيطة، كمشوار أو دواء من الصيدلية أو تسوق، وقد لا يجدون من يلبّيها بسرعة. والتطبيقات المعتادة صعبة عليهم بسبب الخط الصغير والخطوات الكثيرة.',i_hs:'الحل',i_p2:'موقع بخط كبير وأزرار واسعة وألوان واضحة، يطلب فيه كبير السن المساعدة في ثلاث خطوات، ويقبل الطلب متطوع قريب منه.',i_hh:'كيف يعمل؟',i_st1:'يختار كبير السن ما يحتاجه والوقت، ويكتب اسمه وموقعه.',i_st2:'يرى المتطوعون الطلبات المفتوحة ويقبل أحدهم الطلب.',i_st3:'يتصل المتطوع بكبير السن وينجز الطلب.',i_st4:'يقيّم كبير السن التجربة بوجه مبتسم أو عادي أو حزين.',i_hf:'المميزات',i_f1:'واجهة سهلة بخط كبير وتباين عالٍ',i_f2:'زر طوارئ كبير مع تأكيد قبل الإرسال',i_f3:'لوحة أرقام للمتطوع',i_f4:'عربي وإنجليزي، على الجوال والحاسوب',i_hi:'الأثر',i_p3:'يقلّل شعور كبار السن بالعزلة، ويعلّم الشباب العطاء والمسؤولية، ويقوّي الروابط بين الأجيال.',i_try:'جرّب الموقع',i_mat:'مواد العرض للمعرض',i_by:'إعداد: عمران يوسف الجهني',i_rate:'قيّم المشروع',i_rsub:'رأيك يهمنا. اختر عدد النجوم ثم أرسله لصاحب المشروع.',i_rcl:'ملاحظتك (اختياري)',i_rsend:'أرسل التقييم',i_rerr:'اختر عدد النجوم أولًا.',i_rthx:'شكرًا لتقييمك! إن لم يفتح تطبيق الرسائل، أخبر صاحب المشروع بتقييمك.',i_rbody:function(n,c){return 'تقييم يد العون: '+n+'/5'+(c?'. ملاحظة: '+c:'')},m1:'البنر الصغير',m2:'بنر الجدار',m3:'لوحة العرض',m4:'بطاقة العمل',i_foot:'مشروع مقدّم لمعرض الاختراعات. هذا نموذج تجريبي.',tab1:'أحتاج مساعدة',tab2:'أنا متطوع',sos:'🚨 طوارئ',sosq:'هل ترسل نداء طوارئ لأهلك والمتطوعين القريبين؟',yes:'نعم، أرسل',no:'إلغاء',hneed:'ما الذي تحتاجه؟',n0:'مشوار',n1:'دواء من الصيدلية',n2:'تسوق للبيت',n3:'اتصال بأهلي',d0:'إلى أين تريد الذهاب؟',d1:'ما اسم الدواء؟',d2:'ما الذي تريد شراءه؟',d3:'بمن تريد أن نتصل؟',hwhen:'متى؟',w0:'اليوم',w1:'غدًا',hname:'اسمك',hloc:'موقعك (الحي أو العنوان)',hgps:'📍 استخدم موقعي الحالي',gpserr:'تعذّر تحديد موقعك. اكتب الحي أو العنوان يدويًا.',hphone:'رقم جوالك',send:'أرسل الطلب',hmine:'طلباتي',nomine:'لم ترسل طلبات بعد.',note:'هذا عرض تجريبي، ولا يتصل بخدمات الطوارئ الحقيقية. في الخطر اتصل بالهلال الأحمر 997 أو الطوارئ الموحد 911.',s1:'طلب جديد',s2:'قيد التنفيذ',s3:'تم إنجازه',hvname:'اسمك أيها المتطوع',hopen:'الطلبات المفتوحة',noopen:'لا توجد طلبات الآن.',acc:'أقبل الطلب',fin:'تم الإنجاز',st_new:'بانتظار متطوع',st_acc:'متطوع في الطريق',st_done:'تم الإنجاز',vol:'المتطوع',vdef:'من الشباب',rate:'تقييمك',r0:'راضٍ',r1:'عادي',r2:'غير راضٍ',errfill:'اختر نوع المساعدة والوقت واكتب اسمك وموقعك.',errph:'اكتب رقم جوالك بشكل صحيح.',sosneed:'🚨 نداء طوارئ',call:'📞 اتصل',maplink:'فتح الموقع في الخرائط',sosph:'رقم جوالك ليتصل بك المتطوع (اختياري)',call997:'📞 اتصل بالهلال الأحمر 997',sosmapcap:'📍 موقعك الحالي: النقطة الحمراء النابضة. ابق في مكانك.',sosnoloc:'تعذّر تحديد موقعك تلقائيًا. اكتب عنوانك، وللخطر اتصل بالهلال الأحمر 997.',ctitle:'للاستفسار',cname:'عمران يوسف الجهني',cqr:'باركود بطاقة التواصل',cscan:'امسح الباركود لحفظ جهة الاتصال',admlink:'📊 لوحة التقييمات',dberr:'تعذّر الاتصال بقاعدة البيانات.',now:'الآن',sosok:'تم إرسال النداء. ابق في مكانك، ومتطوع قريب سيصل إليك.',eld:'كبير سن',ok:function(n,w){return 'وصل طلبك يا '+n+'. سيتصل بك متطوع '+w+'.'}},
+en:{logo:'Helping Hand',i_h1:'One tap, and a young volunteer comes to help.',i_sub:'A simple website that connects older adults with young volunteers for everyday needs.',i_cta:'Try the app now',i_hp:'The problem',i_p1:'Many older adults need small favors, like an errand, medicine from the pharmacy or groceries, and may not find help quickly. Common apps are hard for them because of small text and too many steps.',i_hs:'The solution',i_p2:'A website with large text, wide buttons and clear colors. An older adult asks for help in three steps, and a nearby volunteer accepts the request.',i_hh:'How it works',i_st1:'The older adult chooses what they need and when, then enters their name and location.',i_st2:'Volunteers see the open requests and one of them accepts.',i_st3:'The volunteer calls the older adult and completes the request.',i_st4:'The older adult rates the experience with a happy, neutral or sad face.',i_hf:'Features',i_f1:'Easy interface with large text and high contrast',i_f2:'Large emergency button with a confirmation step',i_f3:'Volunteer dashboard',i_f4:'Arabic and English, on phone and computer',i_hi:'Impact',i_p3:'It reduces loneliness among older adults, teaches young people generosity and responsibility, and strengthens ties between generations.',i_try:'Try the app',i_mat:'Exhibition materials',i_by:'By Omran Yousef Aljohani',i_rate:'Rate the project',i_rsub:'Your opinion matters. Choose the number of stars and send it to the project owner.',i_rcl:'Your comment (optional)',i_rsend:'Send rating',i_rerr:'Choose the number of stars first.',i_rthx:'Thank you for your rating! If your messages app did not open, tell the project owner your rating.',i_rbody:function(n,c){return 'Helping Hand rating: '+n+'/5'+(c?'. Comment: '+c:'')},m1:'Small banner',m2:'Wall banner',m3:'Display board',m4:'Business card',i_foot:'A project for the inventions exhibition. This is a demo.',tab1:'I need help',tab2:'I am a volunteer',sos:'🚨 Emergency',sosq:'Send an emergency call to your family and nearby volunteers?',yes:'Yes, send',no:'Cancel',hneed:'What do you need?',n0:'Errand',n1:'Medicine from the pharmacy',n2:'Grocery shopping',n3:'Call my family',d0:'Where do you want to go?',d1:'What is the medicine name?',d2:'What do you want to buy?',d3:'Who should we call?',hwhen:'When?',w0:'Today',w1:'Tomorrow',hname:'Your name',hloc:'Your location (area or address)',hgps:'📍 Use my current location',gpserr:'Could not get your location. Type the area or address instead.',hphone:'Your phone number',send:'Send request',hmine:'My requests',nomine:'You have not sent any requests yet.',note:'This is a demo and does not connect to real emergency services. In danger, call the Saudi Red Crescent on 997 or the unified emergency number 911.',s1:'New requests',s2:'In progress',s3:'Completed',hvname:'Your name, volunteer',hopen:'Open requests',noopen:'There are no requests right now.',acc:'Accept request',fin:'Mark as done',st_new:'Waiting for a volunteer',st_acc:'A volunteer is on the way',st_done:'Done',vol:'Volunteer',vdef:'a young helper',rate:'Your rating',r0:'Happy',r1:'Okay',r2:'Unhappy',errfill:'Choose the kind of help and the time, and write your name and location.',errph:'Enter a valid phone number.',sosneed:'🚨 Emergency call',call:'📞 Call',maplink:'Open location in maps',sosph:'Your phone so a volunteer can call you (optional)',call997:'📞 Call the Red Crescent 997',sosmapcap:'📍 Your current location: the pulsing red dot. Stay where you are.',sosnoloc:'Could not find your location automatically. Type your address, and in danger call the Saudi Red Crescent on 997.',ctitle:'Contact us',cname:'Omran Yousef Aljohani',cqr:'Contact card QR code',cscan:'Scan the QR code to save the contact',admlink:'📊 Ratings dashboard',dberr:'Could not connect to the database.',now:'Now',sosok:'The call was sent. Stay where you are, a nearby volunteer is coming.',eld:'Senior',ok:function(n,w){return 'Your request was received, '+n+'. A volunteer will call you '+w+'.'}}};
+var L='ar',IC=['🚶','💊','🛒','📞'],KEY='yad_v1',OWNER_PHONE='',ADMIN_PIN='',RV=0;
+function seedS(){return {nid:3,reqs:[{id:1,who:{ar:'أم محمد',en:'Um Mohammed'},nk:2,wk:0,st:'new'},{id:2,who:{ar:'أبو سعد',en:'Abu Saad'},nk:1,wk:1,st:'new'}]}}
+function loadS(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.reqs)return x}catch(e){}return seedS()}
+function saveS(){if(DB)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function saPhone(v){var d=String(v).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,'').replace(/^00966/,'').replace(/^966/,'');if(/^5\d{8}$/.test(d))d='0'+d;return /^05\d{8}$/.test(d)?d:''}
+var MINE=[];try{MINE=JSON.parse(localStorage.getItem(KEY+'_mine'))||[]}catch(e){}
+function addMine(id){MINE.push(id);try{localStorage.setItem(KEY+'_mine',JSON.stringify(MINE))}catch(e){}}
+var S=DB?{nid:0,reqs:[]}:loadS();
+function addReq(q){if(DB){q.ts=Date.now();var ref=DB.collection('requests').doc();addMine(ref.id);ref.set(q).catch(function(){$('msg').className='msg err';$('msg').textContent=T('dberr')})}else{q.id=S.nid++;q.mine=true;S.reqs.unshift(q);render()}}
+function upd(r,u){if(DB){DB.collection('requests').doc(String(r.id)).update(u).catch(function(){})}else{Object.assign(r,u);render()}}
+function $(i){return document.getElementById(i)}
+function T(k){return D[L][k]}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function who(r){return typeof r.who==='object'?r.who[L]:(r.who||T('eld'))}
+function need(r){return r.sos?T('sosneed'):IC[r.nk]+' '+T('n'+r.nk)+(r.det?': '+r.det:'')}
+function when(r){return r.sos?T('now'):T('w'+r.wk)}
+function view(v){v=v||(location.hash==='#volunteer'?'volunteer':'elder');
+$('elder').hidden=v!=='elder';$('volunteer').hidden=v!=='volunteer';
+$('t1').removeAttribute('aria-current');$('t2').removeAttribute('aria-current');
+(v==='elder'?$('t1'):$('t2')).setAttribute('aria-current','page')}
+function render(){saveS();
+var c={new:0,acc:0,done:0};S.reqs.forEach(function(r){c[r.st]++});
+$('s1').textContent=c.new;$('s2').textContent=c.acc;$('s3').textContent=c.done;
+$('open').innerHTML=S.reqs.filter(function(r){return r.st!=='done'}).map(function(r){
+return '<div class="item'+(r.sos?' sos':'')+'"><strong>'+esc(need(r))+'</strong><div class="meta">'+esc(who(r))+' · '+when(r)+(r.loc?' · <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.loc)+'" target="_blank" rel="noopener">📍 '+esc(r.loc)+'</a>':'')+'</div>'+((r.st==='acc'||r.sos)&&r.ph?'<a class="btn" style="display:grid;place-items:center;text-decoration:none;margin-top:.6rem" href="tel:'+r.ph+'">'+T('call')+' '+r.ph+'</a>':'')+'<button class="btn" data-id="'+r.id+'" data-a="'+(r.st==='new'?'acc':'done')+'">'+T(r.st==='new'?'acc':'fin')+'</button></div>'}).join('')||'<p class="note">'+T('noopen')+'</p>';
+var m=S.reqs.filter(function(r){return r.mine});
+$('mine').innerHTML=m.map(function(r){return '<div class="item"><strong>'+esc(need(r))+'</strong><div class="meta">'+T('st_'+r.st)+(r.st!=='new'&&r.bn!==undefined?' · '+T('vol')+' '+esc(r.bn||T('vdef')):'')+'</div>'+(r.st==='done'&&!r.rate?'<div class="faces" data-id="'+r.id+'">'+['😊','😐','🙁'].map(function(f,i){return '<button data-r="'+f+'" aria-label="'+T('r'+i)+'">'+f+'</button>'}).join('')+'</div>':'')+(r.rate?'<div class="meta">'+T('rate')+': '+r.rate+'</div>':'')+'</div>'}).join('')||'<p class="note">'+T('nomine')+'</p>'}
+function apply(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T(e.dataset.t)});
+document.querySelectorAll('[data-al]').forEach(function(e){e.setAttribute('aria-label',T(e.dataset.al))});
+$('lang').textContent=L==='ar'?'EN':'عربي';document.title=T('logo');updDet();$('msg').textContent='';$('sosmsg').textContent='';render();drawMats();drawStars();drawAdmin()}
+function single(id){var g=$(id);g.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})}
+function updDet(){var b=document.querySelector('#needs [aria-pressed=true]');if(b)$('dethead').textContent=T('d'+b.dataset.k)}
+$('gps').onclick=function(){var m=$('locmsg');m.textContent='';if(!navigator.geolocation){m.textContent=T('gpserr');return}navigator.geolocation.getCurrentPosition(function(p){$('loc').value=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);showMap()},function(){m.textContent=T('gpserr')},{timeout:10000})};
+single('needs');single('when');
+$('needs').addEventListener('click',function(e){if(!e.target.closest('.opt'))return;$('detbox').hidden=false;updDet()});
+$('lang').onclick=function(){L=L==='ar'?'en':'ar';apply()};
+$('t1').onclick=function(){view('elder')};$('t2').onclick=function(){view('volunteer')};
+$('send').onclick=function(){var n=document.querySelector('#needs [aria-pressed=true]'),w=document.querySelector('#when [aria-pressed=true]'),nm=$('name').value.trim(),lc=$('loc').value.trim(),m=$('msg');
+if(!n||!w||!nm||!lc){var miss=[];if(!n)miss.push(T('hneed'));if(!w)miss.push(T('hwhen'));if(!nm)miss.push(T('hname'));if(!lc)miss.push(T('hloc'));m.className='msg err';m.textContent=T('errfill')+' ['+miss.join(' · ')+']';return}
+
+var ph=saPhone($('phone').value);if(!ph){m.className='msg err';m.textContent=T('errph');return}
+addReq({who:nm,ph:ph,nk:+n.dataset.k,wk:+w.dataset.k,st:'new',loc:lc,det:$('detail').value.trim()});
+m.className='msg';m.textContent=T('ok')(nm,T('w'+w.dataset.k).toLowerCase());$('detail').value='';render()};
+var PREF=null;
+$('sos').onclick=function(){$('sosbox').hidden=false;if(!$('sosphone').value)$('sosphone').value=$('phone').value;$('sosyes').focus();if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){PREF=[p.coords.latitude,p.coords.longitude]},function(){},{timeout:8000,enableHighAccuracy:true})};
+$('sosno').onclick=function(){$('sosbox').hidden=true};
+function parseLL(t){var m=/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(t||'');return m?[+m[1],+m[2]]:null}
+var SM=null,SK=null;
+function sosMap(la,lo){var b=$('sosmap');b.hidden=false;
+if(!LF){var d=0.003;$('sosmapc').innerHTML='<iframe title="map" style="width:100%;height:100%;border:0" src="https://www.openstreetmap.org/export/embed.html?bbox='+(lo-d)+'%2C'+(la-d)+'%2C'+(lo+d)+'%2C'+(la+d)+'&layer=mapnik&marker='+la+'%2C'+lo+'"></iframe>';return}
+if(!SM){SM=LF.map('sosmapc').setView([la,lo],17);LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(SM);
+SK=LF.marker([la,lo],{icon:LF.divIcon({className:'',html:'<div class="sosdot"><i></i><b></b></div>',iconSize:[28,28],iconAnchor:[14,14]}),keyboard:false}).addTo(SM)}
+else{SM.setView([la,lo],17);SK.setLatLng([la,lo])}
+setTimeout(function(){SM.invalidateSize()},60);b.scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('sosyes').onclick=function(){$('sosbox').hidden=true;var typed=$('loc').value.trim();
+function go(loc,ll){addReq({who:$('name').value.trim(),ph:saPhone($('sosphone').value)||saPhone($('phone').value),sos:true,st:'new',loc:loc});$('sosmsg').className='msg';$('sosmsg').textContent=T('sosok');$('call997').hidden=false;
+if(ll)sosMap(ll[0],ll[1]);else{$('sosmap').hidden=true;$('sosmsg').textContent=T('sosok')+' '+T('sosnoloc')}}
+function fmt(ll){return ll[0].toFixed(5)+','+ll[1].toFixed(5)}
+if(PREF){go(fmt(PREF),PREF);return}
+if(!navigator.geolocation){go(typed,parseLL(typed));return}
+navigator.geolocation.getCurrentPosition(function(p){var ll=[p.coords.latitude,p.coords.longitude];PREF=ll;go(fmt(ll),ll)},function(){go(typed,parseLL(typed))},{timeout:5000,enableHighAccuracy:true})};
+$('open').onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=S.reqs.filter(function(x){return x.id==b.dataset.id})[0];var u={st:b.dataset.a};if(u.st==='acc')u.bn=$('vname').value.trim();upd(r,u)};
+$('mine').onclick=function(e){var b=e.target.closest('[data-r]');if(!b)return;upd(S.reqs.filter(function(x){return x.id==b.parentNode.dataset.id})[0],{rate:b.dataset.r})};
+function fit(){document.querySelectorAll('.sc').forEach(function(e){var k=e.clientWidth/(+e.dataset.w);e.style.height=(+e.dataset.h*k)+'px';e.firstElementChild.style.transform='scale('+k+')'})}
+window.addEventListener('resize',fit);
+$('cta').onclick=function(){$('app').scrollIntoView({behavior:'smooth'})};
+function drawMats(){var M=[[600,200,'m1'],[900,300,'m2'],[800,600,'m3'],[500,300,'m4']];
+$('mat').innerHTML=M.map(function(m){var w=m[0],h=m[1];return '<figure><div class="sc" data-w="'+w+'" data-h="'+h+'"><div class="in" style="width:'+w+'px;height:'+h+'px;background:#0a2540;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:'+h/20+'px;padding:'+h/10+'px"><div style="font-size:'+h/6+'px;font-weight:900;color:#f5b700">✋ '+T('logo')+'</div><div style="font-size:'+h/9+'px;font-weight:700;line-height:1.4">'+T('i_h1')+'</div><div style="font-size:'+h/14+'px;color:#c9d8ee">'+T('i_by')+'</div></div></div><figcaption>'+T(m[2])+'</figcaption></figure>'}).join('');fit()}
+function drawStars(){$('stars').innerHTML=[1,2,3,4,5].map(function(i){return '<button type="button" data-n="'+i+'" aria-label="'+i+'/5" aria-pressed="'+(i<=RV)+'">'+(i<=RV?'★':'☆')+'</button>'}).join('');$('rmsg').textContent=''}
+$('stars').onclick=function(e){var b=e.target.closest('[data-n]');if(!b)return;RV=+b.dataset.n;drawStars()};
+$('rsend').onclick=function(){var m=$('rmsg');if(!RV){m.className='msg err';m.textContent=T('i_rerr');return}var c=$('rc').value.trim();
+try{localStorage.setItem(KEY+'_rating',JSON.stringify({n:RV,c:c,t:Date.now()}))}catch(e){}
+if(DB)DB.collection('ratings').add({n:RV,c:c,ts:Date.now()}).catch(function(){});
+m.className='msg';m.textContent=T('i_rthx');if(OWNER_PHONE)location.href='sms:'+OWNER_PHONE+'?body='+encodeURIComponent(T('i_rbody')(RV,c))};
+window.addEventListener('storage',function(e){if(e.key===KEY){S=loadS();render()}});
+if(DB){DB.collection('requests').orderBy('ts','desc').limit(100).onSnapshot(function(sn){S.reqs=sn.docs.map(function(d){var x=d.data();x.id=d.id;x.mine=MINE.indexOf(d.id)>-1;return x});render();drawAdmin()},function(){$('msg').className='msg err';$('msg').textContent=T('dberr')})}
+var LASTMAP='';
+function showMap(){var m=/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec($('loc').value);
+if(!m){$('mapbox').hidden=true;LASTMAP='';return}
+var la=+m[1],lo=+m[2];if(Math.abs(la)>90||Math.abs(lo)>180){$('mapbox').hidden=true;return}
+var d=0.004,u='https://www.openstreetmap.org/export/embed.html?bbox='+(lo-d)+'%2C'+(la-d)+'%2C'+(lo+d)+'%2C'+(la+d)+'&layer=mapnik&marker='+la+'%2C'+lo;
+if(u!==LASTMAP){$('mapf').src=u;LASTMAP=u}
+$('mapa').href='https://www.openstreetmap.org/?mlat='+la+'&mlon='+lo+'#map=17/'+la+'/'+lo;$('mapbox').hidden=false}
+$('loc').addEventListener('input',showMap);
+var UNLOCK=!ADMIN_PIN,RT=[],RSUB=false;
+function adminView(){$('adm').hidden=location.hash!=='#admin';
+if(!$('adm').hidden)window.scrollTo(0,0);
+if(!$('adm').hidden&&UNLOCK&&DB&&!RSUB){RSUB=true;DB.collection('ratings').orderBy('ts','desc').limit(200).onSnapshot(function(sn){RT=sn.docs.map(function(d){return d.data()}).filter(function(x){return x.n>=1&&x.n<=5});drawAdmin()},function(){})}
+drawAdmin()}
+function drawAdmin(){if($('adm').hidden)return;var ar=L==='ar';$('admlock').hidden=UNLOCK;$('admbody').hidden=!UNLOCK;if(!UNLOCK)return;
+if(!DB){$('admsum').innerHTML='<p class="note">'+(ar?'اربط Firebase لعرض التقييمات.':'Connect Firebase to see ratings.')+'</p>';$('admlist').innerHTML='';return}
+var n=RT.length,sum=0,dist=[0,0,0,0,0,0];RT.forEach(function(x){sum+=x.n;dist[x.n]++});
+var f={'😊':0,'😐':0,'🙁':0};S.reqs.forEach(function(r){if(r.rate&&f[r.rate]!==undefined)f[r.rate]++});
+$('admsum').innerHTML='<div class="stats"><div><strong>'+(n?(sum/n).toFixed(1):'—')+'</strong>'+(ar?'متوسط التقييم من 5':'Average out of 5')+'</div><div><strong>'+n+'</strong>'+(ar?'عدد التقييمات':'Ratings')+'</div><div><strong>'+S.reqs.length+'</strong>'+(ar?'عدد الطلبات':'Requests')+'</div></div><p>'+[5,4,3,2,1].map(function(i){return '★'.repeat(i)+' '+dist[i]}).join('<br>')+'</p><p>'+(ar?'رضا كبار السن عن المتطوعين: ':'Seniors feedback: ')+'😊 '+f['😊']+' · 😐 '+f['😐']+' · 🙁 '+f['🙁']+'</p>';
+$('admlist').innerHTML=RT.filter(function(x){return x.c}).map(function(x){return '<div class="item"><strong>'+'★'.repeat(x.n)+'</strong><div class="meta">'+esc(x.c)+'</div></div>'}).join('')}
+$('admgo').onclick=function(){if($('admpin').value===ADMIN_PIN){UNLOCK=true;adminView()}else{$('admpin').value=''}};
+window.addEventListener('hashchange',function(){view();adminView()});view();apply();adminView();drawMats();drawStars();fit();
+</script>
+</body>
+</html>
